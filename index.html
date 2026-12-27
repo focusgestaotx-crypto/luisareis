@@ -50,6 +50,11 @@ main:focus{outline:none}
 .rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html:not(.fm) *,html:not(.fm) *::before,html:not(.fm) *::after{animation:none!important;transition:none!important}html:not(.fm) .rv{opacity:1;transform:none}html:not(.fm){scroll-behavior:auto}}
 .pre #topo .copy,.pre #topo .cards,.pre #topo .ph-hero,.pre nav{opacity:0}
+.btn svg{transition:transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover svg{transform:translateX(4px)}}
+.wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.wi{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease) calc(var(--d,0)*45ms + .1s)}
+.in .wi{transform:none}
 </style>
 <script>(()=>{const r=document.documentElement,q=new URLSearchParams(location.search);if(q.has("movimento")||location.hash==="#movimento")r.classList.add("fm");if(r.classList.contains("fm")||!matchMedia("(prefers-reduced-motion:reduce)").matches)r.classList.add("pre")})();setTimeout(()=>document.documentElement.classList.remove("pre"),2500)</script>
 </head>
@@ -95,6 +100,9 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 .card .v{display:block;font:400 max(34px,calc(58*var(--s)))/1.05 var(--f);letter-spacing:-.02em;margin:calc(12*var(--s)) 0 calc(8*var(--s));color:#fff;font-variant-numeric:tabular-nums}
 .card .u{font:600 max(12px,calc(14*var(--s))) var(--f);letter-spacing:.06em;text-transform:uppercase;color:#ffb39f}
 .card .src{display:block;margin-top:4px;font-size:12px;color:#cbbfb3;letter-spacing:0;text-transform:none;font-weight:400}
+.card{transition:transform .5s var(--ease),background-color .5s var(--ease),box-shadow .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);background:rgba(246,239,231,.16);box-shadow:inset 0 0 0 1px rgba(255,179,159,.5),0 24px 40px -24px rgba(0,0,0,.6)}}
+@media (hover:hover) and (pointer:fine) and (orientation:landscape) and (min-width:761px){.ph-hero img,.ph-hero video{transform:translate3d(calc(var(--px,0)*-10px),calc(var(--py,0)*-6px),0) scale(1.03)}.cards{transform:translate3d(calc(var(--px,0)*14px),calc(var(--py,0)*10px),0)}}
 @media(max-width:1200px) and (orientation:landscape){.copy{width:38vw}.copy h1{font-size:max(34px,4.6vw)}.ph-hero{height:90%}.card{width:min(26vw,240px)}}
 @media(orientation:portrait),(max-width:760px){
  #topo{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:96px 0 0}
@@ -135,7 +143,7 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
   <div class="copy">
     <p class="eye" id="h-eye"><i id="h-dot"></i><span id="h-eyet">Psicologia organizacional · São Paulo</span></p>
     <h1><span><b id="h-l1">O trabalho</b></span><span><b id="h-l2">não deveria</b></span><span><b id="h-l3">adoecer ninguém.</b></span></h1>
-    <p id="h-p">Ajudo empresas a identificar o que está adoecendo as equipes e a agir sobre isso: diagnóstico de riscos psicossociais da NR-1, formação de lideranças e acolhimento psicológico.</p>
+    <p id="h-p">Ajudo empresas a cuidar da saúde mental das equipes, do diagnóstico da NR-1 ao acolhimento.</p>
     <a class="btn" id="h-cta" href="#contato">Agendar uma reunião <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="cards" role="group" aria-label="Números do trabalho em 2025">
@@ -153,7 +161,7 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 .pulse{display:inline-block;vertical-align:middle;margin-right:12px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pl 2s 2}
 @keyframes pl{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 </style>
-<div class="alert"><div class="wrap"><span><span class="pulse" aria-hidden="true"></span><b>As multas da NR-1 foram adiadas até março de 2027. A obrigação, não.</b> A empresa continua responsável por identificar e gerenciar os riscos psicossociais.</span><a href="#contato">Quero me preparar →</a></div></div>
+<div class="alert"><div class="wrap"><span><span class="pulse" aria-hidden="true"></span><b>As multas da NR-1 foram adiadas para março de 2027. A obrigação continua.</b></span><a href="#contato">Quero me preparar →</a></div></div>
 
 <style>
 #nr1{background:var(--bg)}
@@ -161,7 +169,8 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 .nrg .lead{font-size:1.125rem;line-height:1.75rem;color:var(--soft);margin-top:24px;max-width:560px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-@media (hover:hover) and (pointer:fine){.st:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(30,27,24,.45)}}
+.st{position:relative;overflow:hidden}.st>*:not(.spot){position:relative}
+@media (hover:hover) and (pointer:fine){.st:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(30,27,24,.45)}.st:hover .spot{opacity:1}.st.big .spot{background:radial-gradient(320px circle at var(--mx,80%) var(--my,0%),rgba(255,255,255,.14),transparent 70%)}}
 .st b{display:block;font:700 clamp(36px,4vw,48px)/1 var(--f);color:var(--ink);letter-spacing:-.03em;margin-bottom:12px;font-variant-numeric:tabular-nums}
 .st.big{grid-column:1/-1;background:var(--sage);border-color:var(--sage);color:#eaf0ec}.st.big b{color:#fff;font-size:clamp(48px,6vw,72px)}
 .st p{font-size:.875rem;line-height:1.25rem;color:var(--soft)}.st.big p{color:#cfdcd4;font-size:1rem;line-height:1.5rem}
@@ -177,6 +186,8 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 @media (hover:hover) and (pointer:fine){.marq:hover .track{animation-play-state:paused}}
 .track span{white-space:nowrap;padding:12px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:500;font-size:1rem}
 .track span:nth-child(3n+1){border-color:var(--acc);color:var(--acct)}
+.track span{display:inline-block;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){.track span:hover{background:var(--fill);border-color:var(--fill);color:#fff;transform:translateY(-4px)}}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){html:not(.fm) .marq{mask:none;margin-inline:0}html:not(.fm) .track{width:auto;flex-wrap:wrap}html:not(.fm) .track [aria-hidden]{display:none}html:not(.fm) .mqb{display:none}}
 @media(max-width:860px){.nrg{grid-template-columns:1fr}}
@@ -186,22 +197,21 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
     <div class="nrg">
       <div class="rv">
         <p class="lab">O que mudou</p>
-        <h2 id="nr1-t">A saúde mental da equipe entrou na gestão de riscos da empresa.</h2>
-        <p class="lead">Desde 26 de maio de 2026, a NR-1 exige que toda empresa identifique, avalie e controle os fatores de risco psicossociais relacionados ao trabalho, como sobrecarga e assédio. Isso vale também para micro e pequenas empresas, pela Avaliação Ergonômica Preliminar.</p>
-        <p class="lead">O foco da norma não é o funcionário, é a organização do trabalho. O que se procura é aquilo no dia a dia que adoece as pessoas, para mudar.</p>
+        <h2 id="nr1-t">A saúde mental da equipe agora faz parte da gestão de riscos.</h2>
+        <p class="lead">Desde 26 de maio de 2026, a NR-1 exige que toda empresa, inclusive micro e pequena, identifique e controle os riscos psicossociais do trabalho, como sobrecarga e assédio.</p>
       </div>
       <div class="rv">
         <div class="stats">
-          <div class="st big"><b data-n="546254">546.254</b><p>afastamentos do trabalho por transtornos mentais no Brasil em 2025, 15,66% a mais que em 2024</p></div>
-          <div class="st"><b data-n="149375">149.375</b><p>só no estado de São Paulo, o maior número do país</p></div>
-          <div class="st"><b data-n="166489">166.489</b><p>afastamentos por ansiedade, a principal causa</p></div>
+          <div class="st big"><span class="spot" aria-hidden="true"></span><b data-n="546254">546.254</b><p>afastamentos por transtornos mentais no Brasil em 2025 (+15,66%)</p></div>
+          <div class="st"><span class="spot" aria-hidden="true"></span><b data-n="149375">149.375</b><p>no estado de São Paulo</p></div>
+          <div class="st"><span class="spot" aria-hidden="true"></span><b data-n="166489">166.489</b><p>por ansiedade, a principal causa</p></div>
         </div>
-        <p class="src">Fonte: Ministério da Previdência Social, dados de 2025 divulgados em janeiro de 2026.</p>
+        <p class="src">Fonte: Ministério da Previdência Social, 2025.</p>
       </div>
     </div>
     <div class="fac rv">
       <div><h3>O que pode estar adoecendo a sua equipe</h3>
-      <p>Estes são os fatores de risco psicossociais que o Ministério do Trabalho cita como exemplo. Muitos aparecem em empresas que nunca pararam para olhar.</p></div>
+      <p>Exemplos citados pelo Ministério do Trabalho.</p></div>
       <button class="mqb" id="mqb" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pausar o movimento</span></button>
     </div>
     <div class="marq"><div class="track" id="track"></div></div>
@@ -212,14 +222,25 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 #servicos{background:var(--dark);color:var(--on);--ring:#f6efe7}
 #servicos .lab{color:var(--acc)}
 #servicos .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,48px)}
-#servicos .top p{max-width:430px;color:var(--mute)}
+#servicos .top>p{max-width:430px;color:var(--mute)}
 .svs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.sv{background:var(--dark2);border-radius:24px;padding:32px 24px;position:relative;overflow:hidden;transition:transform .5s var(--ease),background-color .5s var(--ease)}
-.sv::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(226,103,74,.28),transparent 70%);top:-120px;right:-120px;transition:transform .6s var(--ease);pointer-events:none}
-@media (hover:hover) and (pointer:fine){.sv:hover{transform:translateY(-6px);background-color:#352e29}.sv:hover::before{transform:scale(1.6)}}
-.sv .ic{width:48px;height:48px;border-radius:12px;background:rgba(226,103,74,.14);display:grid;place-items:center;margin-bottom:24px}
-.sv h3{color:#fff;margin-bottom:12px}.sv p{color:var(--mute)}
-.sv .for{margin-top:16px;padding-top:16px;border-top:1px solid rgba(246,239,231,.1);font-size:.875rem;line-height:1.25rem;color:#e8c9bd}
+.sv{display:flex;flex-direction:column;background:var(--dark2);border-radius:24px;padding:32px 24px;position:relative;overflow:hidden;color:inherit;text-decoration:none;border:1px solid rgba(246,239,231,.06);transition:transform .5s var(--ease),border-color .5s var(--ease),opacity .7s var(--ease)}
+.sv .spot,.st .spot{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,80%) var(--my,0%),rgba(226,103,74,.24),transparent 70%);opacity:0;transition:opacity .4s var(--ease);pointer-events:none}
+.sv>*:not(.spot){position:relative}
+.sv .ic{width:48px;height:48px;border-radius:12px;background:rgba(226,103,74,.14);display:grid;place-items:center;margin-bottom:24px;transition:transform .5s var(--ease),background-color .5s var(--ease)}
+.sv .ic svg{transition:stroke .3s var(--ease)}
+.sv h3{color:#fff;margin-bottom:8px}.sv p{color:var(--mute)}
+.sv .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:24px;font:600 .875rem/1.25rem var(--f);color:#ffb39f}
+.sv .go svg{transition:transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+ .sv .go{opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+ .sv:hover,.sv:focus-visible{transform:translateY(-6px);border-color:rgba(226,103,74,.35)}
+ .sv:hover .spot,.sv:focus-visible .spot{opacity:1}
+ .sv:hover .ic,.sv:focus-visible .ic{transform:translateY(-2px) rotate(-6deg) scale(1.06);background:var(--fill)}
+ .sv:hover .ic svg,.sv:focus-visible .ic svg{stroke:#fff}
+ .sv:hover .go,.sv:focus-visible .go{opacity:1;transform:none}
+ .sv:hover .go svg{transform:translateX(4px)}
+}
 .sv.feat{grid-column:span 2;background:linear-gradient(135deg,#3a2b24,#2e2824)}
 .sv.feat h3{font-size:1.5rem;line-height:2rem}
 @media(max-width:960px){.svs{grid-template-columns:repeat(2,minmax(0,1fr))}.sv.feat{grid-column:1/-1}}
@@ -227,7 +248,7 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 </style>
 <section id="servicos" class="band" aria-labelledby="sv-t">
   <div class="wrap">
-    <div class="top rv"><div><p class="lab">Como eu ajudo</p><h2 id="sv-t">Do diagnóstico ao acolhimento.</h2></div><p>Cada empresa está em um momento. Dá para começar com uma palestra ou com o diagnóstico completo da NR-1. Na reunião inicial, a gente define o melhor primeiro passo.</p></div>
+    <div class="top rv"><div><p class="lab">Como eu ajudo</p><h2 id="sv-t">Do diagnóstico ao acolhimento.</h2></div><p>Comece pelo que a empresa precisa agora. Clique em um serviço para conversar sobre ele.</p></div>
     <div class="svs" id="svs"></div>
   </div>
 </section>
@@ -255,7 +276,9 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 .dot{width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;transition:border-color .5s var(--ease),background-color .5s var(--ease),transform .5s var(--ease)}
 .step.on .dot{border-color:var(--acc);background:var(--acc);transform:scale(1.06)}
 .step.on .dot svg{stroke:#fff}
-.step h3{margin:24px 0 8px}.step p{color:var(--soft)}
+.step h3{margin:24px 0 8px;transition:color .3s var(--ease)}.step p{color:var(--soft)}
+.dot svg{transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.step:hover .dot{transform:scale(1.12);border-color:var(--acc);background:var(--acc)}.step:hover .dot svg{stroke:#fff;transform:rotate(-8deg)}.step:hover h3{color:var(--acct)}}
 @media(max-width:860px){.steps{grid-template-columns:1fr;gap:32px}.line{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}.line i{transform:scaleY(0);transform-origin:top}.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}.step h3{margin:12px 0 4px}.step p{grid-column:2}}
 </style>
 <section id="como" class="band" aria-labelledby="como-t">
@@ -269,9 +292,10 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 #sobre{background:var(--card);border-block:1px solid var(--line)}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
 .ph{position:relative;isolation:isolate}
-.ph img{height:auto;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%;box-shadow:0 40px 70px -40px rgba(30,27,24,.6);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
-.ph::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:24px;border:2px solid var(--acc);z-index:-1}
-.ab .txt p{color:var(--soft);font-size:1.125rem;line-height:1.75rem;margin-top:16px;max-width:620px}
+.ph img{height:auto;border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%;width:100%;box-shadow:0 40px 70px -40px rgba(30,27,24,.6);outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;clip-path:inset(100% 0 0 0 round 24px);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:clip-path 1.2s var(--ease) .15s,transform .6s var(--ease)}
+.ph.in img{clip-path:inset(0 0 0 0 round 24px)}
+.ph::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:24px;border:2px solid var(--acc);z-index:-1;transform:translate(var(--fx,0px),var(--fy,0px));transition:transform .6s var(--ease)}
+.ab .txt p:not(.lab){color:var(--soft);font-size:1.125rem;line-height:1.75rem;margin-top:16px;max-width:620px}
 .ab .txt p strong{color:var(--ink);font-weight:600}
 .dif{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
 .dif div{border-radius:16px;background:var(--bg);padding:16px;font-size:.875rem;line-height:1.25rem;color:var(--soft)}
@@ -284,8 +308,7 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
     <div class="txt rv">
       <p class="lab">Quem sou eu</p>
       <h2 id="sobre-t">Eu vejo os dois lados do adoecimento no trabalho.</h2>
-      <p>Sou <strong>Luisa Kobayashi, psicóloga (CRP 06/237011)</strong>. No consultório, atendo adultos que chegam esgotados, ansiosos, sem saber onde termina o trabalho e começa a vida. Nas empresas, trabalho com a outra ponta: a forma como o trabalho é organizado, liderado e vivido.</p>
-      <p>Minha abordagem é a Gestalt-terapia: escuta atenta e participação de quem vive o trabalho todos os dias. É assim que o diagnóstico mostra o que realmente acontece, e não só o que está no papel.</p>
+      <p>Sou <strong>Luisa Kobayashi, psicóloga (CRP 06/237011)</strong>, com abordagem em Gestalt-terapia. No consultório, atendo quem chega esgotado pelo trabalho. Nas empresas, cuido da outra ponta: a forma como o trabalho é organizado e liderado.</p>
       <div class="dif">
         <div><b>Clínica e organização</b>Entendo quem sofre e a lógica da empresa.</div>
         <div><b>Sigilo garantido</b>O que o funcionário fala fica com a psicóloga.</div>
@@ -306,8 +329,8 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 </style>
 <section id="parceria" class="band" aria-labelledby="pa-t">
   <div class="wrap pa rv">
-    <div><p class="lab">Para consultorias de segurança do trabalho</p><h2 id="pa-t">Seu cliente pediu a parte psicossocial do PGR? Vamos fazer juntos.</h2><p>Eu conduzo o levantamento dos fatores de risco psicossociais em parceria com a sua equipe de SST. O cliente continua sendo seu.</p></div>
-    <a class="btn" href="#contato">Propor parceria</a>
+    <div><p class="lab">Para consultorias de segurança do trabalho</p><h2 id="pa-t">Eu faço a parte psicossocial do PGR junto com a sua equipe.</h2><p>O cliente continua sendo seu.</p></div>
+    <a class="btn" href="#contato" data-int="i5">Propor parceria</a>
   </div>
 </section>
 
@@ -317,6 +340,8 @@ nav ul a{text-decoration:none;opacity:.82;transition:opacity .3s var(--ease)}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:24px 0;font:600 1.125rem/1.75rem var(--f);min-height:44px}
 summary::-webkit-details-marker{display:none}
+summary{transition:color .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){summary:hover{color:var(--acct)}summary:hover i{border-color:var(--acct)}}
 summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--field);position:relative;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
 summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);translate:-50% -50%}
 summary i::after{rotate:90deg;transition:rotate .5s var(--ease)}
@@ -372,7 +397,7 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
     <div class="intro rv">
       <p class="lab">Reunião inicial</p>
       <h2 id="ct-t">Vamos entender o momento da sua empresa.</h2>
-      <p>Conte um pouco sobre a sua equipe. Respondo em até 2 dias úteis para combinarmos uma reunião online de 30 minutos. A conversa é para conhecer a empresa e indicar o primeiro passo.</p>
+      <p>Respondo em até 2 dias úteis para marcarmos uma conversa online de 30 minutos.</p>
       <img src="corpo.jpg" alt="Luisa Kobayashi de terno preto, sorrindo" width="800" height="1202" loading="lazy">
     </div>
     <form id="form" name="empresas" method="POST" data-netlify="true" novalidate class="rv">
@@ -385,7 +410,6 @@ form .btn{width:100%;justify-content:center;margin-top:8px}
           <div class="f"><label for="porte">Número de funcionários</label><select id="porte" name="porte" required data-msg="Selecione o número de funcionários."><option value="">Selecione</option><option>Até 19</option><option>20 a 99</option><option>100 a 499</option><option>500 ou mais</option></select></div>
           <div class="f"><label for="email">E-mail corporativo</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="nome@empresa.com.br" data-msg="Informe um e-mail no formato nome@empresa.com.br."></div>
           <div class="f"><label for="whats">WhatsApp (opcional)</label><input id="whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 91234-5678"></div>
-          <div class="f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" value="São Paulo" autocomplete="address-level2" required data-msg="Informe a cidade da empresa."></div>
           <div class="f"><label for="pgr">A empresa já tem PGR?</label><select id="pgr" name="pgr"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Não sei</option></select></div>
           <div class="f w"><span class="lg" id="lb-int">O que você procura?</span><div class="opts" role="group" aria-labelledby="lb-int">
             <label><input type="checkbox" id="i1" name="interesse" value="Palestra">Palestra</label>
@@ -450,18 +474,19 @@ const mqb=$('#mqb'),track=$('#track');
 mqb.addEventListener('click',()=>{const p=track.classList.toggle('paused');mqb.querySelector('span').textContent=p?'Continuar o movimento':'Pausar o movimento';mqb.querySelector('svg').innerHTML=p?'<path d="M8 5.5v13l11-6.5z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'});
 
 const svs=[
-{k:'scan',t:'Diagnóstico de riscos psicossociais (NR-1)',d:'Levantamento participativo e anônimo, com oficinas, entrevistas ou questionário validado. A empresa recebe um relatório com os fatores encontrados e recomendações para o plano de ação do PGR.',f:'Para empresas que precisam cumprir a parte psicossocial da NR-1',feat:1},
-{k:'mic',t:'Palestras e rodas de conversa',d:'Sobrecarga, limites, comunicação, assédio e saúde mental no trabalho, em 60 a 90 minutos, presencial ou online.',f:'Janeiro Branco, SIPAT, encontros de equipe'},
-{k:'lead',t:'Formação de lideranças',d:'Encontros para gestores sobre carga de trabalho, feedback, sinais de adoecimento e como acolher sem virar terapeuta.',f:'Equipes com gestores sobrecarregados'},
-{k:'care',t:'Plantão de acolhimento psicológico',d:'Escuta breve e sigilosa para funcionários, com encaminhamento quando necessário. A empresa recebe só dados gerais e anônimos.',f:'Apoio contínuo para quem já está sofrendo'},
-{k:'plan',t:'Acompanhamento do plano de ação',d:'Reuniões periódicas com RH e liderança para revisar o que foi feito e ajustar as medidas.',f:'Para quem já fez o diagnóstico'}];
-$('#svs').innerHTML=svs.map((s,i)=>`<article class="sv rv${s.feat?' feat':''}" style="transition-delay:${i*70}ms"><div class="ic">${svg(s.k)}</div><h3>${s.t}</h3><p>${s.d}</p><p class="for">${s.f}</p></article>`).join('');
+{k:'scan',i:'i2',t:'Diagnóstico de riscos psicossociais (NR-1)',d:'Levantamento anônimo e participativo, com relatório e recomendações para o plano de ação do PGR.',feat:1},
+{k:'mic',i:'i1',t:'Palestras e rodas de conversa',d:'De 60 a 90 minutos sobre sobrecarga, limites, comunicação e assédio.'},
+{k:'lead',i:'i3',t:'Formação de lideranças',d:'Gestores atentos à carga de trabalho e aos sinais de adoecimento.'},
+{k:'care',i:'i4',t:'Plantão de acolhimento',d:'Escuta breve e sigilosa para funcionários, com encaminhamento quando preciso.'},
+{k:'plan',i:'',t:'Acompanhamento do plano',d:'Revisões periódicas com RH e liderança para ajustar as medidas.'}];
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$('#svs').innerHTML=svs.map((s,i)=>`<a class="sv rv${s.feat?' feat':''}" href="#contato"${s.i?` data-int="${s.i}"`:''} style="transition-delay:${i*70}ms"><span class="spot" aria-hidden="true"></span><div class="ic">${svg(s.k)}</div><h3>${s.t}</h3><p>${s.d}</p><span class="go">Conversar sobre isso ${arrow}</span></a>`).join('');
 
 const steps=[
-{k:'talk',t:'Reunião inicial',d:'Uma conversa online de 30 minutos para entender a empresa, a equipe e o que já existe.'},
-{k:'doc',t:'Proposta sob medida',d:'Você recebe o escopo, o cronograma e o investimento, de acordo com o porte e o momento da empresa.'},
-{k:'go',t:'Execução com a equipe',d:'Palestras, oficinas ou diagnóstico, sempre com confiança, anonimato e participação dos trabalhadores.'},
-{k:'loop',t:'Acompanhamento',d:'Revisamos o que funcionou e ajustamos as medidas, como a NR-1 pede.'}];
+{k:'talk',t:'Reunião inicial',d:'30 minutos online para entender a empresa.'},
+{k:'doc',t:'Proposta sob medida',d:'Escopo, prazo e investimento de acordo com o porte.'},
+{k:'go',t:'Execução com a equipe',d:'Com sigilo e participação de quem trabalha.'},
+{k:'loop',t:'Acompanhamento',d:'Revisamos e ajustamos as medidas, como a NR-1 pede.'}];
 $('#steps').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="step rv" style="transition-delay:${i*100}ms"><div class="dot">${svg(s.k,'#e2674a',24)}</div><div><h3>${s.t}</h3></div><p>${s.d}</p></div>`).join(''));
 
 const faqs=[
@@ -496,16 +521,33 @@ frame();
 
 const fmt=n=>n.toLocaleString('pt-BR');
 const count=el=>{const n=+el.dataset.n,t0=performance.now(),d=1600;el.textContent='0';const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-(1-p)**3;el.textContent=fmt(Math.round(n*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+// Títulos revelados palavra por palavra
+document.querySelectorAll('main section h2').forEach(h=>{const ws=h.textContent.trim().split(/\s+/);h.innerHTML=ws.map((w,i)=>`<span class="wm"><span class="wi" style="--d:${i}">${w}</span></span>`).join(' ')});
 const els=[...document.querySelectorAll('.rv')];
 if(!('IntersectionObserver' in window)||reduce){els.forEach(e=>e.classList.add('in'));$('#ln').classList.add('go');document.querySelectorAll('.step').forEach(s=>s.classList.add('on'))}
 else{
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);t.querySelectorAll('[data-n]').forEach(count)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in');io.unobserve(t);if(t.style.transitionDelay)setTimeout(()=>{t.style.transitionDelay=''},1300);t.querySelectorAll('[data-n]').forEach(count)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
   els.forEach(e=>io.observe(e));
   setTimeout(()=>els.forEach(e=>e.classList.add('in')),6000);
   const st=$('#steps'),ln=$('#ln');
   const so=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;ln.classList.add('go');st.querySelectorAll('.step').forEach((s,i)=>setTimeout(()=>s.classList.add('on'),300+i*380));so.disconnect()}),{threshold:.35});
   so.observe(st);
 }
+
+// Interações com o mouse (só em computador e sem pedido de menos movimento)
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine&&!reduce){
+  document.querySelectorAll('.sv,.st').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  const ph=document.querySelector('.ph');
+  if(ph){ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');ph.style.setProperty('--ry',(x*9).toFixed(2)+'deg');ph.style.setProperty('--fx',(-x*18).toFixed(1)+'px');ph.style.setProperty('--fy',(-y*18).toFixed(1)+'px')});
+    ph.addEventListener('pointerleave',()=>['--rx','--ry','--fx','--fy'].forEach(k=>ph.style.removeProperty(k)))}
+  const topo=$('#topo');let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const loop=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;topo.style.setProperty('--px',cx.toFixed(3));topo.style.setProperty('--py',cy.toFixed(3));raf=(Math.abs(tx-cx)>.002||Math.abs(ty-cy)>.002)?requestAnimationFrame(loop):0};
+  topo.addEventListener('pointermove',e=>{const r=topo.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(loop)});
+  topo.addEventListener('pointerleave',()=>{tx=0;ty=0;if(!raf)raf=requestAnimationFrame(loop)});
+}
+// Clicar num serviço já marca o interesse no formulário
+document.querySelectorAll('[data-int]').forEach(a=>a.addEventListener('click',()=>{const c=document.getElementById(a.dataset.int);if(c&&!c.checked)c.click()}));
 
 // Menu mobile: painel de altura cheia, Esc fecha e devolve o foco
 const bg=$('#burger'),mn=$('#menu'),main=$('#conteudo'),foot=document.querySelector('footer');
@@ -567,7 +609,7 @@ form.addEventListener('submit',async e=>{
   if(bad.length){const n=bad.length;err.textContent=plural.select(n)==='one'?'Confira o campo destacado acima.':`Confira os ${n} campos destacados acima.`;bad[0].focus();return}
   err.textContent='';
   const fd=new FormData(form),ints=fd.getAll('interesse').join(', ')||'Ainda não definido';
-  const txt=`Olá, Luisa! Vim pela sua página para empresas.\n\nNome: ${fd.get('nome')}\nCargo: ${fd.get('cargo')}\nEmpresa: ${fd.get('empresa')} (${fd.get('porte')} funcionários)\nCidade: ${fd.get('cidade')}\nE-mail: ${fd.get('email')}\nWhatsApp: ${fd.get('whatsapp')||'-'}\nTem PGR: ${fd.get('pgr')||'-'}\nInteresse: ${ints}\n${fd.get('mensagem')?'\nMensagem: '+fd.get('mensagem'):''}`;
+  const txt=`Olá, Luisa! Vim pela sua página para empresas.\n\nNome: ${fd.get('nome')}\nCargo: ${fd.get('cargo')}\nEmpresa: ${fd.get('empresa')} (${fd.get('porte')} funcionários)\nE-mail: ${fd.get('email')}\nWhatsApp: ${fd.get('whatsapp')||'-'}\nTem PGR: ${fd.get('pgr')||'-'}\nInteresse: ${ints}\n${fd.get('mensagem')?'\nMensagem: '+fd.get('mensagem'):''}`;
   let sent=false;
   if(/netlify\.app$/.test(location.hostname)||CONFIG.netlify){
     try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()});sent=r.ok}catch(_){}
