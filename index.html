@@ -634,7 +634,7 @@ footer a{color:var(--on)}
 
 <script>
 {
-const CONFIG={web3key:"",whatsapp:"",instagram:"psicologia.luisa"};
+const CONFIG={gsUrl:"https://script.google.com/macros/s/AKfycbyfjBnICs3TlSK-4omXRKjKE3zwS5HBTv34_nS6QKRN8WCYhDNkP1_EK86BC05a8rkO/exec",web3key:"",whatsapp:"",instagram:"psicologia.luisa"};
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches&&!document.documentElement.classList.contains('fm');
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -846,7 +846,13 @@ form.addEventListener('submit',async e=>{
   const fd=new FormData(form),ints=fd.getAll('interesse').join(', ')||'Ainda não definido';
   const txt=`Olá, Luisa! Vim pela sua página para empresas.\n\nNome: ${fd.get('nome')}\nCargo: ${fd.get('cargo')}\nEmpresa: ${fd.get('empresa')} (${fd.get('porte')} funcionários)\nE-mail: ${fd.get('email')}\nWhatsApp: ${fd.get('whatsapp')||'-'}\nTem PGR: ${fd.get('pgr')||'-'}\nInteresse: ${ints}\n${fd.get('mensagem')?'\nMensagem: '+fd.get('mensagem'):''}`;
   let sent=false;const sb=form.querySelector('button[type=submit]'),sbh=sb.innerHTML;
-  if(CONFIG.web3key){
+  const payload={botcheck:!!fd.get('botcheck'),nome:fd.get('nome'),cargo:fd.get('cargo'),empresa:fd.get('empresa'),funcionarios:fd.get('porte'),email:fd.get('email'),whatsapp:fd.get('whatsapp')||'-',tem_pgr:fd.get('pgr')||'-',interesse:ints,mensagem:fd.get('mensagem')||'-'};
+  if(CONFIG.gsUrl){
+    sb.disabled=true;sb.textContent='Enviando…';
+    try{await fetch(CONFIG.gsUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});sent=true}catch(_){}
+    sb.disabled=false;sb.innerHTML=sbh;
+  }
+  if(!sent&&CONFIG.web3key){
     sb.disabled=true;sb.textContent='Enviando…';
     try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:CONFIG.web3key,subject:'Novo contato pelo site · '+fd.get('empresa'),from_name:'Site Luisa Kobayashi',botcheck:!!fd.get('botcheck'),nome:fd.get('nome'),cargo:fd.get('cargo'),empresa:fd.get('empresa'),funcionarios:fd.get('porte'),email:fd.get('email'),whatsapp:fd.get('whatsapp')||'-',tem_pgr:fd.get('pgr')||'-',interesse:ints,mensagem:fd.get('mensagem')||'-'})});const j=await r.json().catch(()=>({}));sent=r.ok&&j.success!==false}catch(_){}
     sb.disabled=false;sb.innerHTML=sbh;
