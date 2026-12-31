@@ -855,6 +855,9 @@ form.addEventListener('submit',async e=>{
   const dx=$('#dx');
   if(sent){form.reset()}
   else{
+    const ig='https://ig.me/m/'+CONFIG.instagram;
+    const go=()=>{$('#dt').textContent='Mensagem copiada';$('#dp').innerHTML='Abrindo o direct da Luisa no Instagram… Lá, toque e segure no campo de mensagem e escolha <b>Colar</b>.';done.scrollIntoView({block:'center'});setTimeout(()=>{location.href=ig},2600)};
+    const cpOk=navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(txt).then(()=>true,()=>false):Promise.resolve(false);
     $('#dt').textContent='Falta só um passo';
     $('#dp').textContent='Envie a mensagem abaixo para a Luisa por um dos canais. Ela responde em até 24 horas.';
     const links=[];
@@ -862,6 +865,7 @@ form.addEventListener('submit',async e=>{
     links.push(`<a class="btn" href="https://ig.me/m/${CONFIG.instagram}">Abrir o direct do Instagram</a>`);
     dx.innerHTML=`<textarea id="out" readonly aria-label="Mensagem pronta"></textarea><div class="row"><button class="btn" type="button" id="cp">Copiar mensagem</button>${links.join('')}</div><p class="sr" role="status" id="cps" style="margin-top:8px;font-size:14px"></p>`;
     $('#out').value=txt;
+    cpOk.then(ok=>{if(ok)go()});
     $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Mensagem copiada';$('#cps').textContent='Mensagem copiada. Cole no canal que preferir.'}catch(_){$('#out').select();$('#cp').textContent='Selecione e copie';$('#cps').textContent='Não foi possível copiar sozinho. O texto está selecionado: copie com Ctrl+C ou segurando o dedo.'}});
   }
   done.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
